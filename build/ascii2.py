@@ -2,7 +2,7 @@ import json, sys, os
 from PIL import Image, ImageOps, ImageFilter, ImageEnhance
 import numpy as np
 
-SRC = '/Users/admin/seoengico-redesign/public/team/jhonty-cutout.webp'
+SRC = os.environ.get('PORTRAIT_SRC', 'jhonty-cutout.webp')  # path to the cut-out portrait
 def make(cols, ramp, gamma=1.0, floor=0.1, usm=(10, 220, 2), crop=(130, 40, 690, 760), lo=2, hi=98, ntones=6):
     im = Image.open(SRC).convert('RGBA').crop(crop)
     w, h = im.size
